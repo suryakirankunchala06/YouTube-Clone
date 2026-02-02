@@ -1,0 +1,68 @@
+const videos = [
+  {
+    id: "video01",
+    title: "Learn React in 30 Minutes",
+    channel: "Code with John",
+    category: "React",
+    views: "15200",
+    thumbnail: "/vite.svg",
+  },
+  {
+    id: "video02",
+    title: "JavaScript Crash Course",
+    channel: "JS Master",
+    category: "JavaScript",
+    views: "9800",
+    thumbnail: "/vite.svg",
+  },
+  {
+    id: "video03",
+    title: "MongoDB Tutorial for Beginners",
+    channel: "Database Hub",
+    category: "MongoDB",
+    views: "6500",
+    thumbnail: "/vite.svg",
+  },
+  {
+    id: "video04",
+    title: "Node.js + Express API in 20 Minutes",
+    channel: "Backend King",
+    category: "Node",
+    views: "11200",
+    thumbnail: "/vite.svg",
+  },
+  {
+    id: "video05",
+    title: "CSS Flexbox in 15 Minutes",
+    channel: "UI Academy",
+    category: "CSS",
+    views: "4300",
+    thumbnail: "/vite.svg",
+  },
+  {
+    id: "video06",
+    title: "React Router DOM Full Guide",
+    channel: "React Pro",
+    category: "React",
+    views: "8700",
+    thumbnail: "/vite.svg",
+  },
+  {
+    id: "video07",
+    title: "JavaScript Array Methods Explained",
+    channel: "JS Daily",
+    category: "JavaScript",
+    views: "10400",
+    thumbnail: "/vite.svg",
+  },
+  {
+    id: "video08",
+    title: "MongoDB CRUD Operations",
+    channel: "Mongo Expert",
+    category: "MongoDB",
+    views: "7200",
+    thumbnail: "/vite.svg",
+  },
+];
+
+export default videos;
