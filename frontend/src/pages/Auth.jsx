@@ -8,33 +8,46 @@ export default function Auth() {
 
   const [mode, setMode] = useState("login");
 
-  // login
+  // Login
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  // register
+  // Register
   const [name, setName] = useState("");
   const [gmail, setGmail] = useState("");
   const [mobile, setMobile] = useState("");
   const [regPass, setRegPass] = useState("");
   const [confirmPass, setConfirmPass] = useState("");
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    login(email, password);
-    navigate("/");
+
+    const success = await login(email, password);
+
+    if (success) {
+      navigate("/");
+    }
   };
 
-  const handleRegister = (e) => {
+  const handleRegister = async (e) => {
     e.preventDefault();
 
     if (regPass !== confirmPass) {
-      alert("Password and Confirm Password did not match!");
+      alert("Password and Confirm Password do not match!");
       return;
     }
 
-    register(name, gmail, mobile, regPass);
-    navigate("/");
+    const success = await register(
+      name,
+      gmail,
+      mobile,
+      regPass,
+      confirmPass
+    );
+
+    if (success) {
+      navigate("/");
+    }
   };
 
   return (
@@ -49,6 +62,7 @@ export default function Auth() {
           >
             Login
           </button>
+
           <button
             className={mode === "register" ? "tab active" : "tab"}
             onClick={() => setMode("register")}
@@ -58,73 +72,84 @@ export default function Auth() {
         </div>
 
         {mode === "login" ? (
-          <form onSubmit={handleLogin} className="authForm">
+          <form className="authForm" onSubmit={handleLogin}>
             <label>Email</label>
+
             <input
+              type="email"
+              placeholder="Enter Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter Gmail"
               required
             />
 
             <label>Password</label>
+
             <input
               type="password"
+              placeholder="Enter Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter Password"
               required
             />
 
-            <button className="submitBtn" type="submit">
+            <button className="submitBtn">
               Login
             </button>
           </form>
         ) : (
-          <form onSubmit={handleRegister} className="authForm">
+          <form className="authForm" onSubmit={handleRegister}>
             <label>Name</label>
+
             <input
+              type="text"
+              placeholder="Enter Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Enter Name"
               required
             />
 
-            <label>Gmail</label>
+            <label>Email</label>
+
             <input
+              type="email"
+              placeholder="Enter Email"
               value={gmail}
               onChange={(e) => setGmail(e.target.value)}
-              placeholder="Enter Gmail"
               required
             />
 
             <label>Mobile Number</label>
+
             <input
+              type="text"
+              placeholder="Enter Mobile Number"
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
-              placeholder="Enter Mobile Number"
               required
             />
 
             <label>Password</label>
+
             <input
               type="password"
+              placeholder="Enter Password"
               value={regPass}
               onChange={(e) => setRegPass(e.target.value)}
-              placeholder="Enter Password"
               required
             />
 
             <label>Confirm Password</label>
+
             <input
               type="password"
+              placeholder="Confirm Password"
               value={confirmPass}
               onChange={(e) => setConfirmPass(e.target.value)}
-              placeholder="Confirm Password"
               required
             />
 
-            <button className="submitBtn" type="submit">
+            <button className="submitBtn">
               Register
             </button>
           </form>
