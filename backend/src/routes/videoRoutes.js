@@ -7,8 +7,12 @@ const router = express.Router();
 router.get("/", async (req, res) => {
   try {
     const videos = await Video.find().sort({ createdAt: -1 });
+
+    console.log("Videos found:", videos.length);
+
     res.json(videos);
   } catch (err) {
+    console.error(err);
     res.status(500).json({ message: err.message });
   }
 });
@@ -17,9 +21,14 @@ router.get("/", async (req, res) => {
 router.get("/:id", async (req, res) => {
   try {
     const video = await Video.findById(req.params.id);
-    if (!video) return res.status(404).json({ message: "Video not found" });
+
+    if (!video) {
+      return res.status(404).json({ message: "Video not found" });
+    }
+
     res.json(video);
   } catch (err) {
+    console.error(err);
     res.status(500).json({ message: err.message });
   }
 });
@@ -28,13 +37,17 @@ router.get("/:id", async (req, res) => {
 router.put("/:id/like", async (req, res) => {
   try {
     const video = await Video.findById(req.params.id);
-    if (!video) return res.status(404).json({ message: "Video not found" });
+
+    if (!video) {
+      return res.status(404).json({ message: "Video not found" });
+    }
 
     video.likes += 1;
     await video.save();
 
     res.json({ likes: video.likes });
   } catch (err) {
+    console.error(err);
     res.status(500).json({ message: err.message });
   }
 });
@@ -43,13 +56,17 @@ router.put("/:id/like", async (req, res) => {
 router.put("/:id/dislike", async (req, res) => {
   try {
     const video = await Video.findById(req.params.id);
-    if (!video) return res.status(404).json({ message: "Video not found" });
+
+    if (!video) {
+      return res.status(404).json({ message: "Video not found" });
+    }
 
     video.dislikes += 1;
     await video.save();
 
     res.json({ dislikes: video.dislikes });
   } catch (err) {
+    console.error(err);
     res.status(500).json({ message: err.message });
   }
 });

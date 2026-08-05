@@ -1,11 +1,19 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import VideoCard from "../components/VideoCard";
-import videos from "../data/videos";
 
 const categories = ["All", "React", "JavaScript", "MongoDB", "Node", "CSS"];
 
 export default function Home({ searchQuery = "" }) {
   const [activeCategory, setActiveCategory] = useState("All");
+  const [videos, setVideos] = useState([]);
+
+  // Fetch videos from backend
+  useEffect(() => {
+    fetch(`${import.meta.env.VITE_API_URL}/api/videos`)
+      .then((res) => res.json())
+      .then((data) => setVideos(data))
+      .catch((err) => console.error(err));
+  }, []);
 
   const filteredVideos = useMemo(() => {
     const query = (searchQuery || "").toLowerCase();
@@ -17,11 +25,10 @@ export default function Home({ searchQuery = "" }) {
 
       return matchesSearch && matchesCategory;
     });
-  }, [searchQuery, activeCategory]);
+  }, [videos, searchQuery, activeCategory]);
 
   return (
     <div className="homePage">
-      {/* ✅ Category Filter (FIXED to match CSS) */}
       <div className="categoryRow">
         {categories.map((cat) => (
           <button
@@ -34,10 +41,9 @@ export default function Home({ searchQuery = "" }) {
         ))}
       </div>
 
-      {/* Video Grid */}
       <div className="videoGrid">
         {filteredVideos.map((video) => (
-          <VideoCard key={video.id} video={video} />
+          <VideoCard key={video._id} video={video} />
         ))}
       </div>
     </div>
